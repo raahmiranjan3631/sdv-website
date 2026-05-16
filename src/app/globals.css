@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-black: #050505;
+  --color-luxury-gray: #1a1a1a;
+  --color-luxury-beige: #f5f2eb;
+  --color-luxury-white: #fafafa;
+  --color-luxury-muted: #888888;
+  
+  --font-sans: var(--font-inter);
+}
+
+:root {
+  --background: var(--color-luxury-black);
+  --foreground: var(--color-luxury-white);
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair), serif;
+  }
+
+  img {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    will-change: transform, opacity;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Lenis recommended base styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
