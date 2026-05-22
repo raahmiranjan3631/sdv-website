@@ -11,7 +11,7 @@ import { siteConfig } from "@/config/site-content";
 export default function Home() {
   // Server-side logic to read image folders dynamically for the services section
   const servicesWithImages = siteConfig.services.items.map((service) => {
-    const folderPath = path.join(process.cwd(), "public", "services", service.slug);
+    const folderPath = path.join(process.cwd(), "public", "images", "services", service.slug);
     let images: string[] = [];
 
     try {
@@ -19,7 +19,7 @@ export default function Home() {
         const files = fs.readdirSync(folderPath);
         images = files
           .filter(file => /\.(jpg|jpeg|png|webp|gif)$/i.test(file))
-          .map(file => `/services/${service.slug}/${file}`);
+          .map(file => `/images/services/${service.slug}/${file}`);
       }
     } catch (e) {
       console.error(`Error reading directory for ${service.slug}`, e);
@@ -32,7 +32,7 @@ export default function Home() {
   });
 
   // Read portfolio folder for the home page showcase
-  const portfolioDir = path.join(process.cwd(), "public", "portfolio");
+  const portfolioDir = path.join(process.cwd(), "public", "images", "portfolio");
   let homePortfolioData: any[] | undefined = undefined;
 
   try {
@@ -53,7 +53,7 @@ export default function Home() {
           const pattern = patterns[index] || patterns[0];
           return {
             id: index + 1,
-            src: `/portfolio/${file}`,
+            src: `/images/portfolio/${file}`,
             alt: file.split('.')[0].replace(/-/g, ' '),
             ...pattern
           };

@@ -40,12 +40,15 @@ export default function ContactForm({ prefilledService, onClose, isOverlay = fal
     setStatus("loading");
 
     try {
-      const response = await fetch("/api/contact", {
+      // Create FormData for PHP compatibility
+      const data = new FormData();
+      Object.entries(formData).forEach(([key, value]) => {
+        data.append(key, value);
+      });
+
+      const response = await fetch("/contact.php", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+        body: data,
       });
 
       if (response.ok) {
@@ -61,12 +64,10 @@ export default function ContactForm({ prefilledService, onClose, isOverlay = fal
           message: "",
         });
       } else {
-        const errorData = await response.json().catch(() => ({}));
-        console.error("Server returned error:", response.status, errorData);
         setStatus("error");
       }
     } catch (error) {
-      console.error("Submission fetch error:", error);
+      console.error("PHP Engine error:", error);
       setStatus("error");
     }
   };

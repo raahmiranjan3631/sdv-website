@@ -16,7 +16,7 @@ You can choose three different vibes for your entrance:
 
 ### Selected Works (Home Page Gallery)
 The "Selected Works" section is smart. 
-- It automatically pulls the first 4 photos from your `public/portfolio` folder.
+- It automatically pulls the first 4 photos from your `public/images/portfolio` folder.
 - On mobile, it intelligently uses **16:9 widescreen** for carousels and **2:3 portrait** for single shots to keep that magazine-editorial look.
 
 ---
@@ -25,13 +25,13 @@ The "Selected Works" section is smart.
 The site is built to "see" your work automatically.
 
 ### Portfolio & Full Gallery
-1.  Open the folder: `public/portfolio`
+1.  Open the folder: `public/images/portfolio`
 2.  Drop your `.jpg` or `.png` files in there.
 3.  **That's it!** They will appear in the full Portfolio page and the Home Page automatically.
 
 ### Services Photos
-Each service has its own folder in `public/services/`.
-- Drop photos into `public/services/wedding/` to update the Wedding section, etc.
+Each service has its own folder in `public/images/services/`.
+- Drop photos into `public/images/services/wedding/` to update the Wedding section, etc.
 
 ---
 

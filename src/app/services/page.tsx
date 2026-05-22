@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site-content";
 export default function ServicesPage() {
   // Server-side logic to read image folders dynamically
   const servicesWithImages = siteConfig.services.items.map((service) => {
-    const folderPath = path.join(process.cwd(), "public", "services", service.slug);
+    const folderPath = path.join(process.cwd(), "public", "images", "services", service.slug);
     let images: string[] = [];
     
     try {
@@ -15,7 +15,7 @@ export default function ServicesPage() {
         const files = fs.readdirSync(folderPath);
         images = files
           .filter(file => /\.(jpg|jpeg|png|webp|gif)$/i.test(file))
-          .map(file => `/services/${service.slug}/${file}`);
+          .map(file => `/images/services/${service.slug}/${file}`);
       }
     } catch (e) {
       console.error(`Error reading directory for ${service.slug}`, e);

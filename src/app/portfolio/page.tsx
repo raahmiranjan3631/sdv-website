@@ -6,7 +6,7 @@ import DynamicGallery from "@/components/DynamicGallery";
 // This is a Server Component. It will read the files at request time (in dev)
 // or build time (in production).
 export default async function PortfolioPage() {
-  const portfolioDir = path.join(process.cwd(), "public", "portfolio");
+  const portfolioDir = path.join(process.cwd(), "public", "images", "portfolio");
   
   let images: { id: number; src: string; alt: string }[] = [];
 
@@ -25,7 +25,7 @@ export default async function PortfolioPage() {
 
       images = imageFiles.map((file, index) => ({
         id: index + 1,
-        src: `/portfolio/${file}`,
+        src: `/images/portfolio/${file}`,
         alt: file.split('.')[0].replace(/-/g, ' '), 
       }));
     }
@@ -39,7 +39,7 @@ export default async function PortfolioPage() {
       <div className="relative z-[2] pt-24 text-center min-h-screen">
          <FeaturedGallery showButton={false} />
          <p className="text-luxury-muted pb-24">
-            Upload images to the <code>public/portfolio</code> folder to see them auto-arrange here!
+            Upload images to the <code>public/images/portfolio</code> folder to see them auto-arrange here!
          </p>
       </div>
     );

@@ -52,9 +52,9 @@ export const siteConfig = {
       subtitle: "Crafting heirloom visuals for weddings, newborns, and your most celebrated moments.",
       videoPath: "", // Cleared so your slideshow can show!
       imagePath: "", // If no video, this single image is used
-      images: ["/portfolio/Z5A_9309.JPG",
-        "/portfolio/Z6A_2379.JPG",
-        "/portfolio/Z6B_1329.JPG"
+      images: ["/images/portfolio/Z5A_9309.jpg",
+        "/images/portfolio/Z6A_2379.jpg",
+        "/images/portfolio/Z6B_1329.jpg"
       ], // If no video or imagePath, these cycle as a slideshow
     },
 
@@ -66,9 +66,9 @@ export const siteConfig = {
         {
           id: 1,
           images: [
-            "/portfolio/Z5A_9309.JPG",
-            "/portfolio/Z6A_2379.JPG",
-            "/portfolio/Z6B_1329.JPG"
+            "/images/portfolio/Z5A_9309.jpg",
+            "/images/portfolio/Z6A_2379.jpg",
+            "/images/portfolio/Z6B_1329.jpg"
           ],
           alt: "The Wedding Shots",
           colSpan: "col-span-12 md:col-span-8",
@@ -77,14 +77,14 @@ export const siteConfig = {
         },
         {
           id: 2,
-          src: "/portfolio/DSC_4646.JPG",
+          src: "/images/portfolio/DSC_4646.jpg",
           alt: "pre-Weddings",
           colSpan: "col-span-12 md:col-span-4",
           height: "md:h-[80vh]",
         },
         {
           id: 3,
-          src: "/portfolio/Z5B_4208.JPG",
+          src: "/images/portfolio/Z5B_4208.jpg",
           alt: "Editorial Portraits",
           colSpan: "col-span-12 md:col-span-4",
           height: "md:h-[70vh]",
@@ -92,9 +92,9 @@ export const siteConfig = {
         {
           id: 4,
           images: [
-            "/portfolio/Z5B_4187.JPG",
-            "/portfolio/Z6A_0296.JPG",
-            "/portfolio/Z6A_0442.JPG"
+            "/images/portfolio/Z5B_4187.jpg",
+            "/images/portfolio/Z6A_0296.jpg",
+            "/images/portfolio/Z6A_0442.jpg"
           ],
           alt: "The Wedding moments",
           colSpan: "col-span-12 md:col-span-8",

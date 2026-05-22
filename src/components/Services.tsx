@@ -251,7 +251,7 @@ export default function Services({ servicesData }: { servicesData: Service[] }) 
                         <div className="h-full w-full min-h-[400px] flex flex-col items-center justify-center text-center py-20 border border-dashed border-white/10 rounded-lg">
                           <p className="text-luxury-muted font-light italic mb-2">Portfolio updating...</p>
                           <p className="text-xs tracking-widest uppercase text-luxury-white/40">
-                            Drop photos into /public/services/{selectedService.slug}/
+                            Drop photos into /public/images/services/{selectedService.slug}/
                           </p>
                         </div>
                       )}
