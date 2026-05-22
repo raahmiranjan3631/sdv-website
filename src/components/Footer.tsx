@@ -4,10 +4,16 @@ import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site-content";
 
+const normalizePath = (p: string) => {
+  if (p === '/') return p;
+  return p.endsWith('/') ? p.slice(0, -1) : p;
+};
+
 export default function Footer() {
   const marqueeText = `${siteConfig.brand.fullName.toUpperCase()} • `;
   const pathname = usePathname();
-  const isLightPage = ['/about', '/privacy', '/terms'].includes(pathname);
+  const normalizedPathname = normalizePath(pathname);
+  const isLightPage = ['/about', '/privacy', '/terms'].includes(normalizedPathname);
 
   return (
     <footer className={`relative z-[2] pt-20 pb-12 px-6 md:px-12 border-t overflow-hidden transition-colors duration-500 ${

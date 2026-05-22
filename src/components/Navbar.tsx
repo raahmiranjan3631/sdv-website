@@ -9,6 +9,11 @@ import { useLenis } from 'lenis/react';
 // Pages that have a light (white) background at the top
 const lightPages = ['/about', '/privacy', '/terms'];
 
+const normalizePath = (p: string) => {
+  if (p === '/') return p;
+  return p.endsWith('/') ? p.slice(0, -1) : p;
+};
+
 import { siteConfig } from '@/config/site-content';
 
 export default function Navbar() {
@@ -17,6 +22,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
   const pathname = usePathname();
+  const normalizedPathname = normalizePath(pathname);
   const lenis = useLenis();
 
   // Watch for body overflow changes (overlays)
@@ -55,7 +61,7 @@ export default function Navbar() {
     // We add a small delay or use requestAnimationFrame to ensure the DOM has settled
     // after the 'scrolled' state changes the navbar dimensions
     const updateUnderline = () => {
-      const activeIndex = navLinks.findIndex(link => link.href === pathname);
+      const activeIndex = navLinks.findIndex(link => normalizePath(link.href) === normalizedPathname);
       if (activeIndex !== -1 && linksRef.current[activeIndex] && navContainerRef.current) {
         const linkEl = linksRef.current[activeIndex];
         const containerRect = navContainerRef.current.getBoundingClientRect();
@@ -77,7 +83,7 @@ export default function Navbar() {
     return () => clearTimeout(timeout);
   }, [pathname, scrolled]);
 
-  const isLightPage = lightPages.includes(pathname);
+  const isLightPage = lightPages.includes(normalizedPathname);
   const useDarkText = isLightPage && !menuOpen;
 
   useEffect(() => {
@@ -116,7 +122,7 @@ export default function Navbar() {
         {/* Desktop Nav Links - Right aligned next to action area */}
         <div ref={navContainerRef} className="hidden lg:flex items-center space-x-10 ml-auto mr-12 relative">
           {navLinks.map((link, idx) => {
-            const isActive = pathname === link.href;
+            const isActive = normalizedPathname === normalizePath(link.href);
             return (
               <Link
                 key={link.name}

@@ -17,6 +17,11 @@ interface Particle {
 // Pages that have a light background
 const lightPages = ['/about'];
 
+const normalizePath = (p: string) => {
+  if (p === '/') return p;
+  return p.endsWith('/') ? p.slice(0, -1) : p;
+};
+
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouseRef = useRef({ x: -1000, y: -1000 });
@@ -24,8 +29,9 @@ export default function ParticleBackground() {
   const animFrameRef = useRef<number>(0);
   const scrollYRef = useRef(0);
   const pathname = usePathname();
+  const normalizedPathname = normalizePath(pathname);
   
-  const isLightPage = lightPages.includes(pathname);
+  const isLightPage = lightPages.includes(normalizedPathname);
 
   const PARTICLE_COUNT = 80;
   const MOUSE_RADIUS = 150;

@@ -4,10 +4,16 @@ import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site-content";
 
+const normalizePath = (p: string) => {
+  if (p === '/') return p;
+  return p.endsWith('/') ? p.slice(0, -1) : p;
+};
+
 export default function SocialSidebar() {
   const pathname = usePathname();
+  const normalizedPathname = normalizePath(pathname);
   // Pages that are light themed
-  const isLightPage = ['/about', '/privacy', '/terms'].includes(pathname);
+  const isLightPage = ['/about', '/privacy', '/terms'].includes(normalizedPathname);
 
   const socialLinks = [
     {
